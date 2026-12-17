@@ -1,0 +1,31 @@
+NB-OS Proprietary Freeware License
+Copyright (c) 2026 NB-OS (naybinho). All Rights Reserved.
+
+1. PROPRIETARY SOFTWARE (CLOSED SOURCE)
+NB-OS ("the Software"), including its server daemons, installer, web interface,
+graphics, themes, documentation, and system images, is proprietary, closed-source
+software. The source code is NOT open source and remains confidential property of
+the copyright holder.
+
+2. GRANT OF FREE-TO-USE LICENSE
+You are granted a non-exclusive, non-transferable, royalty-free license to download,
+install, and operate official compiled releases and bootable ISO images of NB-OS
+on physical servers or virtual machines for personal, home-lab, or commercial use
+at zero cost.
+
+3. RESTRICTIONS
+You may NOT:
+  (a) reverse engineer, decompile, disassemble, or attempt to extract source code
+      from the Software binaries or images except to the extent expressly permitted
+      by applicable law;
+  (b) modify, patch, rebrand, sell, rent, lease, or distribute modified binaries or
+      derivative works of NB-OS;
+  (c) redistribute unofficial copies of NB-OS outside official releases published at
+      https://github.com/naybinho/nb-os-releases.
+
+4. NO WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
+ARISING FROM THE USE OF THE SOFTWARE.
