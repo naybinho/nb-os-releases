@@ -1,42 +1,32 @@
 # NB-OS — Private Cloud & NAS OS Exclusivo
 
-![Versão](https://img.shields.io/badge/NB--OS-v2.0.0-0ea5e9?style=for-the-badge)
-![USB RAM-OS](https://img.shields.io/badge/Flash%20USB-RAM--OS%20Plug%20%26%20Play-06b6d4?style=for-the-badge)
-![ISO](https://img.shields.io/badge/ISO%20Híbrida-UEFI%20%2B%20BIOS-6366f1?style=for-the-badge)
+![Versão](https://img.shields.io/badge/NB--OS-v1.0.6-0ea5e9?style=for-the-badge)
+![ISO](https://img.shields.io/badge/ISO%20Híbrida-UEFI%20%2B%20BIOS%20(~517%20MB)-6366f1?style=for-the-badge)
 ![Appliance](https://img.shields.io/badge/Sistema-Imutável%20A%2FB%20%2B%20Rollback-10b981?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/Licença-Gratuito%20(Closed--Source)-f59e0b?style=for-the-badge)
 
-**NB-OS** é um sistema operacional NAS exclusivo, ultraleve, rápido e seguro — agora em **edição Flash USB / RAM-OS** (roda direto do pendrive na memória RAM, no estilo Synology/TerraMaster/Unraid) e também como **ISO Híbrida A/B** para SSD/NVMe e máquinas virtuais (`x86_64` UEFI e Legacy BIOS).
+**NB-OS** é um sistema operacional NAS exclusivo, ultraleve, rápido e seguro — projetado como um **Appliance Imutável A/B** para servidores físicos e máquinas virtuais (`x86_64` UEFI e Legacy BIOS).
 
-> **Distribuição Oficial**: Este repositório distribui exclusivamente as imagens Flash USB (`.img.xz`), ISOs híbridas, pacotes de atualização OTA verificados por SHA-256 e documentação para usuários finais do **NB-OS** (software proprietário gratuito para uso pessoal e comercial, código fechado).
+> **Distribuição Oficial**: Este repositório distribui exclusivamente as imagens ISO, pacotes de atualização OTA verificados por SHA-256 e documentação para usuários finais do **NB-OS** (software proprietário gratuito para uso pessoal e comercial, código fechado).
 
 ---
 
-## Download da Última Versão (`v2.0.0`)
+## Download da Última Versão
 
-[![Baixar NB-OS](https://img.shields.io/badge/Baixar%20NB--OS%20v2.0.0-Flash%20USB%20RAM--OS%20%2B%20ISO-0ea5e9?style=for-the-badge&logo=github)](https://github.com/naybinho/nb-os-releases/releases/latest)
+[![Baixar NB-OS](https://img.shields.io/badge/Baixar%20NB--OS%20v1.0.6-ISO%20Única%20(517%20MB)-0ea5e9?style=for-the-badge&logo=github)](https://github.com/naybinho/nb-os-releases/releases/latest)
 
-- **`nbos-usb-2.0.0-amd64.img.xz`** — **Recomendado para Servidores NAS (Pendrive USB / RAM-OS)**: Grave no pendrive com Rufus ou BalenaEtcher, espete e ligue — zero instalação, roda direto da memória RAM!
-- **`nbos-2.0.0-amd64.iso`** — **ISO Híbrida (UEFI + Legacy BIOS)**: Para instalar em SSD/NVMe interno ou em máquinas virtuais (Proxmox, VMware, VirtualBox, Hyper-V).
-- **`*.sha256`** — Assinaturas SHA-256 para verificação de integridade.
+- **`nbos-1.0.6-amd64.iso`** (~517 MB) — Imagem híbrida única (UEFI + Legacy BIOS) pronta para gravar no pendrive ou montar em VM.
+- **`nbos-1.0.6-amd64.iso.sha256`** — Assinatura SHA-256 para verificação de integridade.
 - **`nbos-appliance-ota-linux-amd64.tar.zst`** — Utilizado automaticamente pelo botão **Atualizar Agora** dentro do sistema (não precisa baixar manualmente).
 
 ---
 
-## Novidades do NB-OS `v2.0.0`
+## Principais Recursos
 
-### 1. Modo Flash USB / RAM-OS (Plug & Play)
-- **Carregamento Direto em RAM (`nbos.toram=1`)**: O sistema copia a raiz imutável (~500 MB) para a memória RAM no boot e libera a partição do pendrive — resposta instantânea e todas as portas SATA/NVMe 100% livres para seus HDs/SSDs de dados!
-- **Proteção Anti-Wear para Pendrives**: `/var/log` e `/var/cache` em `tmpfs` (RAM), escrita reduzida (`commit=60`) e sincronização automática periódica e no desligamento.
-- **Auto-Expansão no 1º Boot**: Compatível com qualquer pendrive >= 8 GB (expande automaticamente para 16/32/64/128 GB).
-- **Docker & `/DATA` em Storage Pool**: Seletor com 1 clique em **Storage & Discos → Pools & Volumes** para armazenar containers Docker e AppData diretamente em seu Storage Pool HDD/SSD.
-
-### 2. Disk Doctor (Auto-Healing & Longevidade)
-- Monitora automaticamente todos os discos a cada 10 minutos e inicia rotinas seguras de reparo (`btrfs/zfs scrub`, `e2fsck`/`ntfsfix`, `fstrim` para SSDs, `hdparm` + autoteste SMART para HDDs) sempre que um disco entra em estado **CRÍTICO**, prolongando sua vida útil.
-
-### 3. Sistema Imutável A/B com Rollback Automático
-- **Raiz Somente-Leitura (SquashFS `zstd`)**: O sistema operacional permanece isolado e protegido contra corrupção; apenas suas configurações e dados são persistidos na partição `NBOS-DATA`.
-- **Atualizações em 1 Clique (Slot A ↔ Slot B)**: Funciona tanto no Pendrive USB quanto em SSD/VM, com verificação **SHA-256** e rollback automático se o novo boot falhar.
+### 1. Sistema Imutável A/B com Rollback Automático
+- **Raiz Somente-Leitura (SquashFS `zstd`)**: O sistema operacional permanece isolado e protegido contra corrupção; apenas suas configurações, dados e containers Docker são persistidos na partição dedicada `NBOS-DATA`.
+- **Atualizações em 1 Clique (Slot A ↔ Slot B)**: Cada atualização grava a nova versão completa do sistema no slot inativo com verificação criptográfica **SHA-256**, reinicia e valida a saúde automaticamente. Se houver qualquer falha, o sistema reverte automaticamente para a versão anterior intacta.
+- **Leve e Rápido**: ~440 MB de RAM em uso com Docker + NAS + Web UI ativos e boot em poucos segundos.
 
 ### 2. Armazenamento NAS Completo & Saúde dos Discos (SMART)
 - **Sistemas de Arquivos & RAID Nativos**: **ZFS**, **BTRFS**, **mdadm (RAID 0, 1, 5, 10)**, **ext4**, **XFS**, **NTFS** e **exFAT**.
