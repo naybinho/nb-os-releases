@@ -1,6 +1,6 @@
 # NB-OS — Private Cloud & NAS OS Exclusivo
 
-![Versão](https://img.shields.io/badge/NB--OS-v1.0.58-0ea5e9?style=for-the-badge)
+![Versão](https://img.shields.io/badge/NB--OS-v1.0.59-0ea5e9?style=for-the-badge)
 ![Kernel](https://img.shields.io/badge/Kernel-Linux%206.18.70%20LTS%20%2B%20OpenZFS-10b981?style=for-the-badge)
 ![ISO](https://img.shields.io/badge/ISO%20Híbrida-UEFI%20%2B%20BIOS%20(~638%20MB)-6366f1?style=for-the-badge)
 ![Android](https://img.shields.io/badge/Apps%20Android-Photos%20%26%20Audio%20Music-ec4899?style=for-the-badge)
@@ -12,13 +12,13 @@
 
 ---
 
-## Downloads Oficiais (`v1.0.58`)
+## Downloads Oficiais (`v1.0.59`)
 
-[![Baixar NB-OS v1.0.58](https://img.shields.io/badge/Baixar%20NB--OS%20v1.0.58-ISO%20%2B%20Apps%20Android-0ea5e9?style=for-the-badge&logo=github)](https://github.com/naybinho/nb-os-releases/releases/latest)
+[![Baixar NB-OS v1.0.59](https://img.shields.io/badge/Baixar%20NB--OS%20v1.0.59-ISO%20%2B%20Apps%20Android-0ea5e9?style=for-the-badge&logo=github)](https://github.com/naybinho/nb-os-releases/releases/latest)
 
 | Arquivo na Release | Descrição |
 | :--- | :--- |
-| **`nbos-1.0.58-amd64.iso`** | Imagem híbrida única (~638 MB, UEFI + Legacy BIOS) pronta para gravar em pendrive USB ou montar em VM. |
+| **`nbos-1.0.59-amd64.iso`** | Imagem híbrida única (~638 MB, UEFI + Legacy BIOS) pronta para gravar em pendrive USB ou montar em VM. |
 | **`nbos-photos-android.apk`** | Super App oficial **NB-OS Photos** para Android 8.0+ (backup automático verificado por SHA-256, limpeza inteligente do celular, WhatsApp e auto-atualização). |
 | **`nbos-audio-android.apk`** | Super App oficial **NB-OS Audio Music** para Android 8.0+ (player em 2º plano, Bluetooth/tela de bloqueio, modo offline, letras LRC, equalizador e rádios ao vivo). |
 | **`nbos-appliance-ota-linux-amd64.tar.zst`** | Imagem OTA A/B SquashFS baixada automaticamente pelo botão **Atualizar Agora** dentro do NB-OS. |
@@ -67,7 +67,9 @@
 - **Cloudflare Tunnel com Rotas no Painel**: Publique seus serviços na internet com HTTPS sem abrir portas no roteador e configure **rotas de subdomínios diretamente dentro do NB-OS**.
 - **Configurações Profissionais de Rede**: IPv4 Estático ou DHCP, Gateway, DNS, MTU e ferramenta de `Ping`.
 
-### 7. Controlador de Fans (PWM), Permissões de Arquivos, Grupos & E-mail SMTP
+### 7. SSH Terminal Web, Energia (Reiniciar/Desligar), Fans (PWM), Permissões & E-mail SMTP
+- **SSH Terminal Integrado na Web**: Menu dedicado para administradores com **Terminal Local direto no servidor** (PTY) e **cliente SSHv2** (senha ou chave privada PEM) em múltiplas abas, atalhos rápidos de diagnóstico, copiar/colar, zoom de fonte e tela cheia.
+- **Botões Seguros de Reiniciar e Desligar**: Botão **Energia** sempre acessível na barra superior com confirmação explícita, `sync` nos discos antes da ação, reconexão automática após reinicialização e tela dedicada de desligamento seguro.
 - **Controle de Velocidade dos Fans**: Modos *Silencioso*, *Equilibrado*, *Performance*, *Máximo* e *Manual (%)* em placas-mãe com sensores PWM compatíveis.
 - **Gerenciador de Arquivos com Permissões Granulares**: Defina por pasta quais usuários podem **Ver, Editar e Excluir**, ative/desative compartilhamentos, mova pastas com navegador visual e confirmação de segurança.
 - **Grupos Customizáveis & Recuperação de Senha via E-mail (SMTP)**: Defina permissões por grupo, edite usuários, envie credenciais automaticamente por e-mail ao criar contas e permita **recuperar senhas esquecidas via e-mail** direto na tela de login.
@@ -88,7 +90,7 @@
 
 ## Como Instalar (Passo a Passo)
 
-1. **Grave a ISO** (`nbos-1.0.58-amd64.iso`) em um pendrive com **Rufus**, **BalenaEtcher** ou **Ventoy** (ou monte diretamente em Proxmox / VMware / VirtualBox / Hyper-V).
+1. **Grave a ISO** (`nbos-1.0.59-amd64.iso`) em um pendrive com **Rufus**, **BalenaEtcher** ou **Ventoy** (ou monte diretamente em Proxmox / VMware / VirtualBox / Hyper-V).
 2. **Inicie pelo pendrive/ISO** (em placas UEFI, mantenha o *Secure Boot* desativado).
 3. No **Instalador Exclusivo NB-OS** (no monitor ou via navegador em `http://<IP-EXIBIDO>:8080`), escolha idioma, disco do sistema, rede, hostname e confirme.
 4. Após reiniciar, acesse o endereço exibido na tela do servidor:
